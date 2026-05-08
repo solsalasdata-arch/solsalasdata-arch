@@ -1,16 +1,19 @@
-## Hi there 👋
+# Hi there, I'm Sol Salas! 👋
 
-<!--
-**solsalasdata-arch/solsalasdata-arch** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+I am a **Data Scientist** passionate about the intersection of Artificial Intelligence, Autonomous Systems, and Scalable Data Solutions.
 
-Here are some ideas to get you started:
+### 2026 Focus 🎯
+- **Research:** Deep Reinforcement Learning for drone swarm coordination (My Thesis).
+- **Specialization:** Advanced Databases (UTN) & Optical Remote Sensing (CONAE).
+- **Interests:** High-Performance Computing (HPC), AI Ethics, and Open Source.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+### 🛠 Tech Stack
+- **Languages:** Python (Pandas, NumPy, Scikit-learn, Stable Baselines3), SQL.
+- **AI/ML:** Deep Reinforcement Learning, Statistical Modeling, Predictive Analytics.
+- **Tools:** Power BI, Git, Excel (Advanced), Jupyter Notebooks.
+
+### 📈 Highlighted Project
+**[Drone Swarm Path Planning using Deep RL](-)** *Developed a framework for autonomous navigation achieving a >90% success rate in obstacle avoidance.*
+
+---
+📫 **How to reach me:** [LinkedIn](https://www.linkedin.com/in/sol-salas-ds) | [Email](sol.salas.data@gmail.com)
