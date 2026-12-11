@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 276" role="img" aria-labelledby="title desc">
+  <title id="title">Sol Salas</title>
+  <desc id="desc">Ciencia de datos, IA y aprendizaje por refuerzo profundo, y XR. Tres agentes siguen trayectorias sobre una grilla.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#11182B"/>
+      <stop offset="1" stop-color="#142F43"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#B4D5D9" stroke-opacity=".15"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="#000"/>
+      <stop offset=".54" stop-color="#FFF"/>
+    </linearGradient>
+    <mask id="grid-fade">
+      <rect width="1120" height="276" fill="url(#fade)"/>
+    </mask>
+    <g id="agent">
+      <circle r="12" fill="#172D40" stroke="currentColor" stroke-opacity=".45"/>
+      <path d="M0-6 6 0 0 6-6 0Z" fill="currentColor"/>
+    </g>
+  </defs>
+  <rect x="1" y="1" width="1118" height="274" rx="23" fill="url(#bg)" stroke="#355268"/>
+  <rect x="2" y="2" width="1116" height="272" rx="22" fill="url(#grid)" mask="url(#grid-fade)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M728 204H800V160H864V128H928V96H992" stroke="#6AE5CF" stroke-opacity=".55" stroke-width="2"/>
+    <path d="M696 144H768V112H832V80H896" stroke="#97B7FF" stroke-opacity=".46" stroke-width="2" stroke-dasharray="3 8"/>
+    <path d="M824 236H896V192H960V160H1056" stroke="#F5CC82" stroke-opacity=".48" stroke-width="2" stroke-dasharray="3 8"/>
+    <circle cx="728" cy="204" r="4" stroke="#6AE5CF"/>
+    <circle cx="696" cy="144" r="4" stroke="#97B7FF"/>
+    <circle cx="824" cy="236" r="4" stroke="#F5CC82"/>
+  </g>
+  <use href="#agent" x="992" y="96" color="#6AE5CF" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#agent"/>
+  <use href="#agent" x="896" y="80" color="#97B7FF" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#agent"/>
+  <use href="#agent" x="1056" y="160" color="#F5CC82" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#agent"/>
+  <g font-family="sans-serif">
+    <path d="M60 77h26" stroke="#6AE5CF" stroke-width="2"/>
+    <text x="98" y="82" fill="#9BECDC" font-size="15" font-weight="700" letter-spacing="4">JUJUY · ARGENTINA</text>
+    <text x="54" y="161" fill="#F2F7FA" font-size="80" font-weight="700" letter-spacing="-2">Sol Salas</text>
+    <text x="60" y="210" fill="#C5D6E1" font-size="24">Ciencia de datos · IA/DRL · XR</text>
+  </g>
+</svg>
