@@ -2,6 +2,8 @@
 
 [Español](#español) · [English](#english)
 
+![Python](https://img.shields.io/badge/Python-244C72?logo=python&logoColor=white) ![PyTorch](https://img.shields.io/badge/PyTorch-A53722?logo=pytorch&logoColor=white) ![Stable-Baselines3](https://img.shields.io/badge/Stable--Baselines3-364152) ![SQL](https://img.shields.io/badge/SQL-364152) ![Power BI](https://img.shields.io/badge/Power%20BI-364152) ![React](https://img.shields.io/badge/React-202A35?logo=react&logoColor=61DAFB) ![TypeScript](https://img.shields.io/badge/TypeScript-245A99?logo=typescript&logoColor=white) ![Three.js](https://img.shields.io/badge/Three.js-202A35?logo=threedotjs&logoColor=white) ![WebXR](https://img.shields.io/badge/WebXR-364152) ![Firebase](https://img.shields.io/badge/Firebase-202A35?logo=firebase&logoColor=FFCA28) ![Supabase](https://img.shields.io/badge/Supabase-202A35?logo=supabase&logoColor=3FCF8E) ![Solana](https://img.shields.io/badge/Solana-202A35?logo=solana&logoColor=white)
+
 ## Español
 
 Soy científica de datos. Conecto la IA y el aprendizaje por refuerzo profundo (DRL) para sistemas autónomos con la realidad extendida (XR): investigo cómo los agentes navegan espacios simulados y desarrollo experiencias inmersivas para explorar espacios reales de Jujuy.
@@ -58,4 +60,6 @@ I'm a data scientist working across AI, deep reinforcement learning (DRL) for au
 
 ## Contacto / Contact
 
-[LinkedIn](https://www.linkedin.com/in/sol-salas-ds) · [Email](mailto:sol.salas.data@gmail.com)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2)](https://www.linkedin.com/in/sol-salas-ds) · [![Email](https://img.shields.io/badge/Email-364152)](mailto:sol.salas.data@gmail.com)
+
+[Portafolio / Portfolio](https://sol-salas-portafolio.vercel.app/)
