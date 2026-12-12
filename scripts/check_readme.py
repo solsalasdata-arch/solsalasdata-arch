@@ -114,7 +114,7 @@ class Profile(HTMLParser):
 
 def link_resolves(url):
     target = urlsplit(url)
-    if target.scheme == "https":
+    if target.scheme in {"http", "https"}:
         return bool(target.hostname)
     if target.scheme == "mailto":
         return "@" in target.path
@@ -164,9 +164,9 @@ def comparable_structure(profile, locale):
 def render_readme(path, github):
     text = path.read_text(encoding="utf-8")
     if not github:
-        from markdown_it import MarkdownIt
+        from cmarkgfm import Options, github_flavored_markdown_to_html
 
-        return MarkdownIt("commonmark").render(text)
+        return github_flavored_markdown_to_html(text, options=Options.CMARK_OPT_UNSAFE)
     payload = json.dumps({"text": text, "mode": "gfm"})
     return subprocess.check_output(["gh", "api", "markdown", "--input", "-"], input=payload, text=True)
 
