@@ -20,8 +20,9 @@ BANNERS = {"es": "assets/banner.svg", "en": "assets/banner.en.svg", "pt": "asset
 
 
 class Profile(HTMLParser):
-    def __init__(self):
+    def __init__(self, github=False):
         super().__init__()
+        self.github = github
         self.first_tag = None
         self.in_bar = False
         self.bar = []
@@ -33,6 +34,7 @@ class Profile(HTMLParser):
         self.images = []
         self.links = []
         self.link = None
+        self.generated_banner_anchor = False
         self.table_headers = []
         self.title = ""
         self.intro = ""
@@ -68,12 +70,19 @@ class Profile(HTMLParser):
         if tag == "img":
             src = attrs.get("data-canonical-src", attrs.get("src", ""))
             alt = attrs.get("alt", "").strip()
+            if self.link and self.generated_banner_anchor and self.structure[-1] == ("a", src):
+                self.structure.pop()
+                self.link = None
             self.images.append((src, alt))
             self.structure.append((tag, src))
             if self.link:
                 self.link[1].append(alt)
         if tag == "a":
             href = attrs.get("href", "")
+            self.generated_banner_anchor = (
+                self.github and href in BANNERS.values()
+                and attrs.get("target") == "_blank" and attrs.get("rel") == "noopener noreferrer"
+            )
             self.link = (href, [])
             self.structure.append((tag, href))
 
@@ -156,7 +165,7 @@ def checks(profile, locale):
 
 def comparable_structure(profile, locale):
     return [
-        (tag, BANNERS["es"] if tag in {"a", "img"} and value == BANNERS[locale] else value)
+        (tag, BANNERS["es"] if tag == "img" and value == BANNERS[locale] else value)
         for tag, value in profile.structure
     ]
 
@@ -182,7 +191,7 @@ def main():
         html = render_readme(ROOT / filename, args.github)
         if args.render_dir:
             (args.render_dir / f"i18n-{locale}-gfm.html").write_text(html, encoding="utf-8")
-        profile = Profile()
+        profile = Profile(github=args.github)
         profile.feed(html)
         profile.close()
         profiles[locale] = profile
