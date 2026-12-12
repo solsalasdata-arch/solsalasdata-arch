@@ -1,4 +1,4 @@
-"""Render and check all three profile READMEs using the GitHub Markdown API."""
+"""Render and check the three profile READMEs offline, or with GitHub using --github."""
 
 import argparse
 import json
@@ -16,11 +16,13 @@ LOCALES = {
 }
 HEADINGS = {f"h{level}" for level in range(1, 7)}
 GENERIC_LABELS = {"demo", "demonstração", "código", "code", "source code", "código-fonte", "resultados", "results"}
+BANNERS = {"es": "assets/banner.svg", "en": "assets/banner.en.svg", "pt": "assets/banner.pt.svg"}
 
 
 class Profile(HTMLParser):
-    def __init__(self):
+    def __init__(self, github=False):
         super().__init__()
+        self.github = github
         self.first_tag = None
         self.in_bar = False
         self.bar = []
@@ -32,6 +34,7 @@ class Profile(HTMLParser):
         self.images = []
         self.links = []
         self.link = None
+        self.generated_banner_anchor = False
         self.table_headers = []
         self.title = ""
         self.intro = ""
@@ -67,12 +70,19 @@ class Profile(HTMLParser):
         if tag == "img":
             src = attrs.get("data-canonical-src", attrs.get("src", ""))
             alt = attrs.get("alt", "").strip()
+            if self.link and self.generated_banner_anchor and self.structure[-1] == ("a", src):
+                self.structure.pop()
+                self.link = None
             self.images.append((src, alt))
             self.structure.append((tag, src))
             if self.link:
                 self.link[1].append(alt)
         if tag == "a":
             href = attrs.get("href", "")
+            self.generated_banner_anchor = (
+                self.github and href in BANNERS.values()
+                and attrs.get("target") == "_blank" and attrs.get("rel") == "noopener noreferrer"
+            )
             self.link = (href, [])
             self.structure.append((tag, href))
 
@@ -113,7 +123,7 @@ class Profile(HTMLParser):
 
 def link_resolves(url):
     target = urlsplit(url)
-    if target.scheme == "https":
+    if target.scheme in {"http", "https"}:
         return bool(target.hostname)
     if target.scheme == "mailto":
         return "@" in target.path
@@ -140,6 +150,8 @@ def checks(profile, locale):
             and all(b <= a + 1 for a, b in zip(profile.levels, profile.levels[1:])),
         "All images have alt text and image paths resolve":
             bool(profile.images) and all(alt and link_resolves(src) for src, alt in profile.images),
+        "Uses the localized banner":
+            [src for src, _ in profile.images if src in BANNERS.values()] == [BANNERS[locale]],
         "Each project table has two column headers":
             bool(profile.table_headers) and all(scopes == ["col", "col"] for scopes in profile.table_headers),
         "Links are descriptive and local targets resolve":
@@ -151,29 +163,44 @@ def checks(profile, locale):
     }
 
 
-def render_readme(path):
-    payload = json.dumps({"text": path.read_text(encoding="utf-8"), "mode": "gfm"})
+def comparable_structure(profile, locale):
+    return [
+        (tag, BANNERS["es"] if tag == "img" and value == BANNERS[locale] else value)
+        for tag, value in profile.structure
+    ]
+
+
+def render_readme(path, github):
+    text = path.read_text(encoding="utf-8")
+    if not github:
+        from cmarkgfm import Options, github_flavored_markdown_to_html
+
+        return github_flavored_markdown_to_html(text, options=Options.CMARK_OPT_UNSAFE)
+    payload = json.dumps({"text": text, "mode": "gfm"})
     return subprocess.check_output(["gh", "api", "markdown", "--input", "-"], input=payload, text=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--github", action="store_true", help="render with the GitHub API instead of locally")
     parser.add_argument("--render-dir", type=Path, help="also save rendered HTML to an existing directory")
     args = parser.parse_args()
     profiles = {}
     results = {}
     for locale, (filename, *_) in LOCALES.items():
-        html = render_readme(ROOT / filename)
+        html = render_readme(ROOT / filename, args.github)
         if args.render_dir:
             (args.render_dir / f"i18n-{locale}-gfm.html").write_text(html, encoding="utf-8")
-        profile = Profile()
+        profile = Profile(github=args.github)
         profile.feed(html)
         profile.close()
         profiles[locale] = profile
         results.update((f"{filename}: {title}", passed) for title, passed in checks(profile, locale).items())
-    reference = profiles["es"].structure
+    reference = comparable_structure(profiles["es"], "es")
     results["Ordered content links, images, headings and tables match across ES/EN/PT"] = (
-        bool(reference) and all(profile.structure == reference for profile in profiles.values())
+        bool(reference) and all(
+            comparable_structure(profile, locale) == reference for locale, profile in profiles.items()
+        )
     )
     for title, passed in results.items():
         print(f"{'PASS' if passed else 'FAIL'}: {title}")
